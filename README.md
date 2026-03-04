@@ -2,6 +2,8 @@
 
 [![Deploy to GitHub Pages](https://github.com/vajahath/aisha/actions/workflows/deploy.yml/badge.svg)](https://github.com/vajahath/aisha/actions/workflows/deploy.yml)
 
+Site: [https://vajahath.github.io/aisha/](https://vajahath.github.io/aisha/)
+
 > **Status: Archived / Historical Record**
 
 This repository holds the source code for our digital wedding invitation and "support" page. It was created and sent to our friends and relatives in June 2020, during the height of the COVID-19 pandemic.
@@ -35,7 +37,7 @@ bun run build
 
 ## 🙏 Thanks
 
-A heartfelt thank you to everyone who visited this page, clicked that little heart, and most importantly, kept us in your prayers. Your virtual presence and spiritual support helped make our wedding day truly special, despite the circumstances.
+A heartfelt thank you to everyone who kept us in your prayers. Your spiritual support helped make our wedding day truly special, despite the distance and the times.
 
 With lots of love,  
 **Vajahath and Aisha**
