@@ -1,0 +1,18 @@
+{
+    "name": "aisha",
+    "version": "1.0.0",
+    "description": "",
+    "main": "./dist/index.html",
+    "type": "module",
+    "scripts": {
+        "dev": "bun --hot server.ts",
+        "build": "rm -rf ./dist && bun build index.html thanks.html email.html --outdir=./dist --minify --production --minify-whitespace --target=browser",
+        "preview": "bun run build && bun server.ts --dist"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "devDependencies": {
+        "@types/bun": "^1.3.10"
+    }
+}
