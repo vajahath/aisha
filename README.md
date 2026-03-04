@@ -1,4 +1,6 @@
-# ❤️ Vajahath & Aisha: A Wedding in Pandemic Times
+# Vajahath & Aisha 🌹
+
+[![Deploy to GitHub Pages](https://github.com/vajahath/aisha/actions/workflows/deploy.yml/badge.svg)](https://github.com/vajahath/aisha/actions/workflows/deploy.yml)
 
 > **Status: Archived / Historical Record**
 
