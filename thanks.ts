@@ -40,10 +40,37 @@
         }
       : function () {};
 
+  // Sync back to firestore
+  let syncTimeout: any = null;
+  const syncLikes = () => {
+    if (localPending > 0) {
+      const incrementValue = localPending;
+      const increment = firebase.firestore.FieldValue.increment(incrementValue);
+      
+      // Optimistically assume success to prevent double-incrementing
+      localPending = 0;
+      updateUI();
+
+      doc.update({ likes: increment }).catch((err: any) => {
+        // Rollback on failure so we can try again on next debounce or exit
+        localPending += incrementValue;
+        updateUI();
+        console.error("Failed to sync likes:", err);
+      });
+    }
+  };
+
+  // Debounced sync to avoid hitting Firestore on every click
+  const debouncedSync = () => {
+    if (syncTimeout) clearTimeout(syncTimeout);
+    syncTimeout = setTimeout(syncLikes, 5000); // Sync after 5 seconds of inactivity
+  };
+
   const handleLike = () => {
     localPending++;
     vib();
     updateUI();
+    debouncedSync();
   };
 
   likeButt?.addEventListener("click", handleLike);
@@ -60,21 +87,10 @@
 
   // count love - automatic like for visiting
   setTimeout(function () {
-    localPending++;
-    updateUI();
+    handleLike();
   }, 2000);
 
-  // Sync back to firestore on exit
-  const syncLikes = () => {
-    if (localPending > 0) {
-      const increment = firebase.firestore.FieldValue.increment(localPending);
-      localPending = 0; // Reset to avoid double-counting if snapshot hasn't updated yet
-      doc.update({ likes: increment }).catch((err: any) => {
-        console.error("Failed to sync likes:", err);
-      });
-    }
-  };
-
+  // Sync back to firestore on exit (as a backup to debounced sync)
   window.addEventListener("beforeunload", syncLikes);
   window.addEventListener("pagehide", syncLikes);
   document.addEventListener("visibilitychange", () => {
